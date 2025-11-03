@@ -5,6 +5,9 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  images: {
+    domains: ['https://mriquestions.com', 'mriquestions.com'],
+  },
 };
 
 export default withMDX(config);

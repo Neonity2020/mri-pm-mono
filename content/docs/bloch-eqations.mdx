@@ -1,0 +1,102 @@
+---
+title: Bloch Equations
+description: Bloch Equations 布洛赫方程组——唯象的经典物理方程
+---
+
+import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
+import Image from 'next/image';
+
+<InlineTOC items={toc}>Table of Contents</InlineTOC>
+
+## 什么是布洛赫方程？
+
+<div className="flex flex-col md:flex-row justify-center overflow-hidden gap-4 items-center">
+<ul className="list-disc pl-4 mb-0">
+  <li>
+    布洛赫著名的1946年“核感应”（NMR）实验的数学模型
+  </li>
+  <li>
+    描述净磁化（M）的 x-、y- 和 z- 分量如何演变
+  </li>
+  <li>
+    T1 和 T2 是时间常数
+  </li>
+</ul>
+<div className="flex justify-center overflow-hidden">
+  <Image src="https://mriquestions.com/uploads/3/4/5/7/34572113/2879272_orig.png" alt="Bloch Equations" width={500} height={350} className="rounded-lg shadow-lg" />
+</div>
+</div>
+
+1946 年，Felix Bloch 发表了一篇关于“核感应”现象的数学分析，其中包含一组解释 NMR 信号起源和特性的方程。
+
+布洛赫最初假设样品中的数百万个单个核可以用一个矢量 M 来表示。（布洛赫称 M 为"极化"，但今天它更常被称为净磁化。）正如单个核具有自旋角动量一样，矢量 M 也具有自旋角动量。正如约瑟夫·拉莫尔半个世纪前所展示的，外场（B）对 M 产生一个力矩（τ）或"扭曲力"，导致其以角频率ω = γB 进动。
+
+由于 M 是空间中旋转的矢量，它可以分解为三个分量——Mx(t)、My(t)和 Mz(t)，每个都是时间的函数。Mx(t)和 My(t)是横向分量；Mz(t)是纵向分量。
+
+对于 M 在锥形绕 B 简单进动的情况，纵向分量是一个常数，Mz(t) = C。横向分量以角频率ω围绕 z 方向正弦旋转。为简化起见，我们可以调整它们的相位，使得 Mx(t)在 t = 0 时为 0，从而可以写成 Mx(t) = A sin ωt 和 My(t) = A cos ωt，其中 A 是一个缩放因子。
+
+布洛赫及其同事认识到，他们记录到的 NMR 核感应信号是一种瞬态现象。他们甚至对信号随材料类型（水与石蜡与顺磁性溶液）和施加磁场变化速率的衰减速度进行了估算。
+
+布洛赫推断，NMR 信号衰减是因为构成 M 的各个自旋相互作用以及与其环境的相互作用。因此，M 不会无限期地围绕 B 进动，而是会寻求返回其初始状态，与 B 平行且具有平衡幅度 Mo。为此，自旋系统必须将其能量释放到环境中，布洛赫将这一过程称为弛豫。
+
+布洛赫引入了两个弛豫时间常数，分别称为 T1 和 T2，用以解释 NMR 信号产生后核磁化强度的热平衡重新建立。T1 反映了纵向磁化强度（Mz）的再生，而 T2 则表征了横向分量（Mx 和 My）的衰减。
+
+布洛赫假设 T1 和 T2 弛豫遵循一级动力学，类似于放射性同位素衰变的过程。此外，他还假设单个（而非多个）时间常数足以描述这一过程。T1 和 T2 是现象学定义的，并非从基本原理推导而来。尽管布洛赫没有明确指出导致 T1 和 T2 产生的物理机制，但他正确地推断 T1 必须源于热骚动，T2 则源于核间相互作用。
+
+布洛赫随后修改了他的原始矢量方程，以考虑 T1 和 T2 效应。具体来说，在 90°脉冲后，运动方程在简化形式下返回平衡时变为
+
+$$
+\begin{cases}
+M_x(t) = M_{0} \, e^{-t / T_{2}} \sin \omega t \\
+M_y(t) = M_{0} \, e^{-t / T_{2}} \cos \omega t \\
+M_z(t) = M_{0} \, (1 - e^{-t / T_{1}})
+\end{cases}
+$$
+
+这些方程预测 M 将以拉莫尔频率围绕 B 螺旋进动，横向分量衰减至零，纵向分量重新增长至其原始最大值 Mo。由于 T2 总是比 T1 短，横向分量通常在纵向磁化完全恢复之前就完全衰减了。螺旋模式有时被形容为像“帐篷”。
+
+<div className="flex justify-center overflow-hidden">
+  <Image src="https://mriquestions.com/uploads/3/4/5/7/34572113/8061175_orig.gif" alt="Bloch Equations" width={450} height={450} className="rounded-lg shadow-lg" />
+</div>
+
+## 布洛赫方程组
+
+布洛赫方程组是一个唯象的经典物理方程组，它并不从量子力学第一性原理推导出来，而是巧妙地用经典力学的图像来描述量子力学系统的宏观平均效应。
+
+纵向弛豫时间 T1 因此表示 Mz 从 0 增长到（1 − 1/e），即最终值的约 63%所需的时间。类似地，横向弛豫时间 T2 表示 Mx 或 My 衰减到初始最大值的 1/e（约 37%）所需的时间。
+
+$$
+\begin{cases}
+M_x(t) = M_{0} \, e^{-t / T_{2}} \sin \omega t \\
+M_y(t) = M_{0} \, e^{-t / T_{2}} \cos \omega t \\
+M_z(t) = M_{0} \, (1 - e^{-t / T_{1}})
+\end{cases}
+$$
+
+<div className="flex justify-center overflow-hidden gap-4">
+  <div className="flex flex-col justify-center overflow-hidden items-center">
+    <Image src="https://mriquestions.com/uploads/3/4/5/7/34572113/1364649_orig.gif" alt="Bloch Equations - T1" width={450} height={450} className="rounded-lg shadow-lg mb-1" />
+    <p className="text-center text-sm text-gray-500 mt-0">T1弛豫时间</p>
+  </div>
+  <div className="flex flex-col justify-center overflow-hidden items-center">
+    <Image src="https://mriquestions.com/uploads/3/4/5/7/34572113/5010012_orig.gif" alt="Bloch Equations - T2" width={430} height={430} className="rounded-lg shadow-lg mb-1" />
+    <p className="text-center text-sm text-gray-500 mt-0">T2弛豫时间</p>
+  </div>
+</div>
+
+## T1和T2弛豫时间
+
+* T1和T2弛豫时间分别是磁化矢量在纵向和横向的弛豫时间。它们是描述磁共振信号衰减的重要参数。
+* T1弛豫时间是指磁化矢量在纵向的弛豫时间，它描述了磁化矢量在磁场中的恢复时间。
+* T2弛豫时间是指磁化矢量在横向的弛豫时间，它描述了磁化矢量在磁场中的衰减时间。
+
+$$
+\begin{cases}
+M_{xy}(t) = M_{0}\,e^{-t / T_{2}}\\
+M_{z}(t) = M_{0}\,(1 - e^{-t / T_{1}})\\
+\end{cases}
+$$
+
+## 参考资料
+
+* [Bloch Equations - MRI Questions](https://mriquestions.com/bloch-equations.html)

@@ -1,6 +1,6 @@
 {
-  "name": ".",
-  "version": "0.0.0",
+  "name": "mri-pm-docs",
+  "version": "0.0.1",
   "private": true,
   "scripts": {
     "build": "next build",
@@ -9,13 +9,17 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
+    "@orama/tokenizers": "^3.1.16",
     "fumadocs-core": "16.0.7",
     "fumadocs-mdx": "13.0.4",
     "fumadocs-ui": "16.0.7",
+    "katex": "^0.16.25",
     "lucide-react": "^0.548.0",
     "next": "16.0.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.16",
